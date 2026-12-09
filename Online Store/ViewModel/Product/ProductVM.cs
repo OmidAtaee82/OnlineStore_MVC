@@ -12,6 +12,7 @@
         public string? Color { get; set; }
         public string? BrandName { get; set; }
         public string CategoryName { get; set; }
+        public bool IsInCart { get; set; }
 
     }
 }

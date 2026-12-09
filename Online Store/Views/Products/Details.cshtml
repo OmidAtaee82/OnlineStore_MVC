@@ -87,10 +87,20 @@
 
                 <div class="w-full m-auto flex gap-4 mt-9 pr-4 pl-4">
 
-                    <a href="#" class="w-full p-3 bg-[#005be7] text-white text-center font-sahel rounded-md">
-                        افزودن به
-                        سبد خرید
-                    </a>
+                    @Html.AntiForgeryToken()
+                    @if (Model.IsInCart)
+                    {
+                        <button type="button" disabled class="w-full p-3 bg-[#005be7] text-white text-center font-sahel rounded-md">
+                            به سبد خرید اضافه شده
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="button" id="addToCartBtn" data-product-id="@Model.Id" class="w-full p-3 bg-[#005be7] text-white text-center font-sahel rounded-md">
+                            افزودن به
+                            سبد خرید
+                        </button>
+                    }
 
                 </div>
 
@@ -328,3 +338,49 @@
     </div>
 
 </div>
+
+
+<script>
+
+    const addToCartBtn = document.getElementById("addToCartBtn");
+
+    const token = document.querySelector(
+        'input[name="__RequestVerificationToken"]'
+    ).value;
+
+    if (addToCartBtn) {
+
+        addToCartBtn.addEventListener("click", async function () {
+
+            const productId = addToCartBtn.dataset.productId;
+
+            console.log("Product ID:", productId);
+
+            const response = await fetch("/Cart/AddToCart", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+
+                body: new URLSearchParams({
+                    productId: productId,
+                    __RequestVerificationToken: token
+                })
+
+            });
+
+            const result = await response.json();
+
+            console.log(result);
+
+            if(result.success){
+                location.reload();
+            }
+
+        });
+
+    }
+
+</script>

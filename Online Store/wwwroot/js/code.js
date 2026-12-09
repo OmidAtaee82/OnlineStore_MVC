@@ -13,3 +13,13 @@ accountBtn.addEventListener("click", function () {
     accountMenu.classList.toggle("hidden");
 
 });
+
+
+const cartBtn = document.getElementById("cart-btn");
+const cartToggle = document.getElementById("cart-toggle");
+
+cartBtn.addEventListener("click", function () {
+
+    cartToggle.classList.toggle("hidden");
+
+});
