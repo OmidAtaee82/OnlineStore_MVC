@@ -24,6 +24,7 @@ namespace Entity
         public DbSet<CartItem> CartItems { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderItem> OrderItems { get; set; }
+        public DbSet<Address> Addresses { get; set; }
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -48,6 +49,11 @@ namespace Entity
 
             modelBuilder.Entity<CartItem>().ToTable("CartItems");
             modelBuilder.Entity<OrderItem>().ToTable("OrderItems");
+
+            modelBuilder.Entity<Address>()
+                .HasOne(x => x.User)
+                .WithOne(x => x.Address)
+                .HasForeignKey<Address>(x=>x.UserId);
         }
 
     }

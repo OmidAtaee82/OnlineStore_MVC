@@ -1,6 +1,8 @@
 ﻿using Entity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Online_Store.ViewModel.Address;
+using Online_Store.ViewModel.Cart;
 using Services;
 using ServicesContract;
 using System.Threading.Tasks;
@@ -11,12 +13,14 @@ namespace Online_Store.Controllers
     {
 
         private readonly ICartService _cartService;
+        private readonly IAddressService _addressService;
         private readonly UserManager<ApplicationUser> _userManager;
 
-        public CartController(ICartService cartService , UserManager<ApplicationUser> userManager)
+        public CartController(ICartService cartService , IAddressService addressService ,  UserManager<ApplicationUser> userManager)
         {
             _cartService = cartService;
             _userManager = userManager;
+            _addressService = addressService;
         }
 
 
@@ -70,8 +74,65 @@ namespace Online_Store.Controllers
             }
 
             var cart = _cartService.GetCart(user.Id);
+            var address = _addressService.GetAddress(user.Id);
 
-            return View(cart);
+            var model = new CartVM
+            {
+
+                Cart = cart , 
+
+                Address = new AddressVM
+                {
+                    Province = address?.Province ?? "",
+                    City = address?.City,
+                    FullAddress = address?.FullAddress ?? "",
+                    PhoneNumber = address?.PhoneNumber ?? "",
+                    LicensePlate = address?.LicensePlate ?? "",
+                    Unit = address?.Unit ?? "",
+                    PostalCode = address?.PostalCode ?? "",
+                    Provinces = IranLocations.Provinces
+                }
+
+            };
+
+            return View(model);
+        }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SaveAddress(CartVM model)
+        {
+
+            var user = await _userManager.GetUserAsync(User);
+
+            if(user == null)
+            {
+                return Redirect("/account/login");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                ViewBag.openAddressModal = true;
+                return View("Cart" , model);
+            }
+
+            var address = new Address()
+            {
+                Id = model.Address.Id , 
+                Province = model.Address.Province , 
+                City = model.Address.City , 
+                FullAddress = model.Address.FullAddress , 
+                PhoneNumber = model.Address.PhoneNumber , 
+                LicensePlate = model.Address.LicensePlate , 
+                Unit = model.Address.Unit , 
+                PostalCode = model.Address.PostalCode
+            };
+
+            _addressService.SaveAddress(address , user.Id);
+
+            return RedirectToAction("Cart");
+
         }
 
 

@@ -1,5 +1,5 @@
-﻿@using Entity
-@model Cart
+﻿@using Online_Store.ViewModel.Cart
+@model CartVM
 
 @{
     ViewBag.Title = "سبد خرید";
@@ -24,7 +24,7 @@
                                   d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                         </svg>
 
-                        <div class="font-yekan text-lg cursor-pointer">انتخاب آدرس</div>
+                        <div class="font-yekan text-lg cursor-pointer" id="selected-address">انتخاب آدرس</div>
                     </div>
 
                     <div class="w-full m-auto mt-4 font-yekan text-[17px]">هنوز اطلاعاتی ثبت نشده است </div>
@@ -35,7 +35,7 @@
 
             <div class="w-full border-2 border-gray-200 min-h-[300px] lg:pr-8 lg:pl-8 pb-5 rounded-xl mt-7">
 
-                @if(Model?.CartItems == null || Model?.CartItems.Count == 0)
+                @if(Model.Cart?.CartItems == null || Model.Cart?.CartItems.Count == 0)
                 {
                     <div class="w-full m-auto mt-7 text-xl font-sahel flex gap-3">
 
@@ -52,7 +52,7 @@
 
                         <div class="lg:w-1/2 flex items-center gap-7">
                             <p>سبد خرید</p>
-                            <p class="font-yekan text-base text-[#636364] persian-number">@Model?.CartItems.Count کالا</p>
+                            <p class="font-yekan text-base text-[#636364] persian-number">@Model?.Cart?.CartItems.Count کالا</p>
                         </div>
 
                         <div class="lg:w-1/2">
@@ -72,7 +72,7 @@
                     </div>
                 }
 
-                @if(Model?.CartItems == null || Model?.CartItems.Count == 0)
+                @if(Model?.Cart?.CartItems == null || Model.Cart.CartItems.Count == 0)
                 {
                     <div class="w-full m-auto mt-20">
                         <p class="text-center font-sahel text-red-600 text-xl">سبد خرید شما خالی است </p>
@@ -80,7 +80,7 @@
                 }
                 else
                 {
-                    @foreach(var item in Model.CartItems)
+                    @foreach(var item in Model.Cart.CartItems)
                     {
                         <div class="w-full m-auto mt-7 flex gap-7">
 
@@ -207,3 +207,106 @@
     </div>
 
 </div>
+
+
+
+
+<!-- Modal Address -->
+<div id="modal-address" class="fixed inset-0 z-[100] bg-black/50 @(ViewBag.openAddressModal == true ? "flex" : "hidden") items-center justify-center">
+
+    <form method="post" asp-controller="Cart" asp-action="SaveAddress" class="w-[40%]">
+        @Html.AntiForgeryToken()
+        <div class="bg-white rounded-lg shadow-lg p-6">
+
+          <div class="w-full m-auto flex justify-between items-center">
+
+            <p class="text-lg font-sahel">افزودن آدرس</p>
+
+            <svg id="close-modal" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+              class="size-6 cursor-pointer">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+
+          </div>
+
+          <div class="w-full h-1 bg-gray-300 mt-4"></div>
+
+          <div class="w-full m-auto mt-5 flex justify-center gap-5 font-yekan">
+
+            <div class="w-full">
+
+              <label class="mr-2">استان <span class="text-red-600 text-xl">*</span></label>
+
+              <select asp-for="Address.Province" class="w-full mt-4 bg-white border-2 border-slate-300 p-2 rounded-lg">
+                        @foreach(var province in Model.Address.Provinces)
+                        {
+                            <option value="@province">@province</option>
+                        }
+              </select>
+              <span asp-validation-for="Address.Province" class="text-red-600 text-sm"></span>
+
+            </div>
+
+            <div class="w-full mt-2">
+
+              <div class="w-full">
+                  <label class="mr-2">شهر</label>
+                  <input type="text" asp-for="Address.City" class="w-full mt-3 bg-white border-2 border-slate-300 p-2 rounded-lg" />
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="w-full m-auto mt-5 font-yekan flex flex-col">
+
+            <label class="mr-2">آدرس <span class="text-red-600 text-xl">*</span></label>
+            <textarea type="text" asp-for="Address.FullAddress" class="mt-4 bg-white border-2 border-slate-300 p-2 rounded-lg"></textarea>
+            <span asp-validation-for="Address.FullAddress" class="text-red-600 text-sm"></span>
+          </div>
+
+
+          <div class="w-full m-auto mt-5 font-yekan flex justify-center gap-5">
+
+            <div class="w-full">
+              <label class="mr-2">شماره تماس <span class="text-red-600 text-xl">*</span></label>
+              <input type="text" asp-for="Address.PhoneNumber" class="w-full mt-3 bg-white border-2 border-slate-300 p-2 rounded-lg" />
+              <span asp-validation-for="Address.PhoneNumber" class="text-red-600 text-sm"></span>
+            </div>
+
+            <div class="w-full">
+              <label class="mr-2">کد پستی <span class="text-red-600 text-xl">*</span></label>
+              <input type="text" asp-for="Address.PostalCode" class="w-full mt-3 bg-white border-2 border-slate-300 p-2 rounded-lg" />
+              <span asp-validation-for="Address.PostalCode" class="text-red-600 text-sm"></span>
+            </div>
+
+          </div>
+
+
+          <div class="w-full m-auto mt-5 font-yekan flex justify-center gap-5">
+
+            <div class="w-full">
+              <label class="mr-2">پلاک <span class="text-red-600 text-xl">*</span></label>
+              <input type="text" asp-for="Address.LicensePlate" class="w-full mt-3 bg-white border-2 border-slate-300 p-2 rounded-lg" />
+              <span asp-validation-for="Address.LicensePlate" class="text-red-600 text-sm"></span>
+            </div>
+
+            <div class="w-full">
+              <label class="mr-2">واحد <span class="text-red-600 text-xl">*</span></label>
+              <input type="text" asp-for="Address.Unit" class="w-full mt-3 bg-white border-2 border-slate-300 p-2 rounded-lg" />
+              <span asp-validation-for="Address.Unit" class="text-red-600 text-sm"></span>
+            </div>
+
+          </div>
+
+          <div class="w-full m-auto mt-5 flex justify-end">
+            <button type="submit" class="w-50 p-3 rounded-md bg-blue-600 text-white font-sahel text-center">تایید و ادامه</button>
+          </div>
+
+        </div>
+    </form>
+
+</div>
+
+
+<script src="/js/address-modal.js"></script>

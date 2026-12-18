@@ -4262,6 +4262,7 @@ G:\proje-DotNet\Online Store\Online Store\wwwroot\fontawesome-free-7.3.1-web\svg
 G:\proje-DotNet\Online Store\Online Store\wwwroot\fontawesome-free-7.3.1-web\svgs\solid\plate-wheat.svg
 G:\proje-DotNet\Online Store\Online Store\wwwroot\fontawesome-free-7.3.1-web\svgs\regular\face-kiss-wink-heart.svg
 G:\proje-DotNet\Online Store\Online Store\wwwroot\fontawesome-free-7.3.1-web\svgs\solid\restroom.svg
+G:\proje-DotNet\Online Store\Online Store\wwwroot\js\address-modal.js
 G:\proje-DotNet\Online Store\Online Store\wwwroot\fontawesome-free-7.3.1-web\svgs-full\solid\mouse.svg
 G:\proje-DotNet\Online Store\Online Store\wwwroot\fontawesome-free-7.3.1-web\svgs\solid\ship.svg
 G:\proje-DotNet\Online Store\Online Store\wwwroot\fontawesome-free-7.3.1-web\svgs-full\solid\scroll-torah.svg
@@ -11709,6 +11710,7 @@ wwwroot\img\t1.png
 wwwroot\img\t2.png
 wwwroot\img\top.png
 wwwroot\img\varzesh.png
+wwwroot\js\address-modal.js
 wwwroot\js\Category.js
 wwwroot\js\code.js
 wwwroot\js\DeleteBrand.js
