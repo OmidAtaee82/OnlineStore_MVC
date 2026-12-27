@@ -10,5 +10,9 @@ namespace Online_Store.ViewModel.Cart
 
         public Entity.Cart? Cart { get; set; }
 
+        public decimal TotalOriginalPrice { get; set; }
+        public decimal? TotalDiscount { get; set; }
+        public decimal? TotalFinalPrice { get; set; }
+
     }
 }

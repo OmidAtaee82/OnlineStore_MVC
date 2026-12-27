@@ -21,6 +21,13 @@ namespace Services
         public bool AddToCart(int productId , string userId)
         {
 
+            var product = _OnlieStoreDb.Products.FirstOrDefault(x=>x.Id == productId);
+
+            if(product == null)
+            {
+                return false;
+            }
+
             var cart = _OnlieStoreDb.Carts.FirstOrDefault(x=>x.UserId == userId);
 
             if(cart == null)
@@ -39,13 +46,6 @@ namespace Services
             var cartItem = _OnlieStoreDb.CartItems
                 .FirstOrDefault(x=>x.CartId == cart.Id && x.ProductId == productId);
 
-            var product = _OnlieStoreDb.Products.FirstOrDefault(x=>x.Id == productId);
-
-            if(product == null)
-            {
-                return false;
-            }
-
             if(cartItem == null)
             {
                 cartItem = new CartItem()
@@ -53,8 +53,6 @@ namespace Services
                     CartId = cart.Id ,
                     ProductId = productId , 
                     Quantity = 1 , 
-                    Price = product.Discount > 0 ? (decimal)product.Discount.Value : product.Price
-                    
                 };
 
                 _OnlieStoreDb.CartItems.Add(cartItem);
@@ -101,7 +99,6 @@ namespace Services
                     Id = y.Id,
                     ProductId = y.ProductId , 
                     CartId = y.CartId , 
-                    Price = y.Price,
                     Quantity = y.Quantity,
                     Product = y.Product
                 }).ToList()
@@ -189,6 +186,43 @@ namespace Services
 
             return false;
 
+        }
+
+
+
+        public decimal TotalOriginalPrice(string userId)
+        {
+            return _OnlieStoreDb.CartItems
+                .Where(x => x.Cart!.UserId == userId && x.Product != null)
+                .Sum(x=>x.Product!.Price * x.Quantity);
+        }
+
+
+        public decimal? TotalDiscount(string userId)
+        {
+            return _OnlieStoreDb.CartItems
+                .Where(x => x.Cart!.UserId == userId && x.Product != null)
+                .Sum(x => (x.Product!.Price - x.Product.Discount) * x.Quantity);
+        }
+
+
+        public decimal? TotalFinalPrice(string userId)
+        {
+            return _OnlieStoreDb.CartItems
+                .Where(x=>x.Cart !=null && x.Cart!.UserId == userId && x.Product != null)
+                .Sum(x => x.Product!.Discount > 0
+                    ? x.Product.Discount * x.Quantity
+                    : x.Product.Price * x.Quantity
+                );
+        }
+
+
+
+        public int GetCartItemsCount(string userId)
+        {
+            return _OnlieStoreDb.CartItems
+                .Where(x => x.Cart!.UserId == userId)
+                .Sum(x=>x.Quantity);
         }
 
 

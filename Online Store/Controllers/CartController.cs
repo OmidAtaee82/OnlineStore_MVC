@@ -79,7 +79,7 @@ namespace Online_Store.Controllers
             var model = new CartVM
             {
 
-                Cart = cart , 
+                Cart = cart,
 
                 Address = new AddressVM
                 {
@@ -91,8 +91,11 @@ namespace Online_Store.Controllers
                     Unit = address?.Unit ?? "",
                     PostalCode = address?.PostalCode ?? "",
                     Provinces = IranLocations.Provinces
-                }
+                },
 
+                TotalOriginalPrice = _cartService.TotalOriginalPrice(user.Id),
+                TotalDiscount = _cartService.TotalDiscount(user.Id),
+                TotalFinalPrice = _cartService.TotalFinalPrice(user.Id)
             };
 
             return View(model);

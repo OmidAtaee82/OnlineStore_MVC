@@ -1,5 +1,6 @@
 ﻿@using Entity
 @using Microsoft.AspNetCore.Identity
+@using Online_Store.ViewModel.Cart
 @inject UserManager<ApplicationUser> UserManager
 
 <!DOCTYPE html>
@@ -136,15 +137,18 @@
                         <span class="w-1 h-8 bg-[#0649cf]"></span>
 
                         <div class="relative">
-                            <svg id="cart-btn" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                 stroke="currentColor" class="w-8 h-8 text-[#374151]">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                      d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
-                            </svg>
+                            <a href="/cart">
+                                <svg id="cart-btn" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                     stroke="currentColor" class="w-8 h-8 text-[#374151]">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                          d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                                </svg>
+                            </a>
 
-                            <span class="w-5 h-5 bg-[#0649cf] text-white absolute top-5 left-4 rounded-sm text-center text-sm persian-number font-yekan">2</span>
+                            @await Component.InvokeAsync("CartCount")
+                            @* <span class="w-5 h-5 bg-[#0649cf] text-white absolute top-5 left-4 rounded-sm text-center text-sm persian-number font-yekan">2</span> *@
 
-                            <div id="cart-toggle" class="w-[550px] min-h-[200px] bg-white shadow-cart pb-5 top-14 left-0 absolute z-50 rounded-lg hidden">
+                            @* <div id="cart-toggle" class="w-[550px] min-h-[200px] bg-white shadow-cart pb-5 top-14 left-0 absolute z-50 rounded-lg hidden">
 
                                 <div class="w-full m-auto mt-5 pr-6 pl-6 font-sahel text-lg flex items-center gap-10">
                                     <p> خلاصه سبد خرید شما</p>
@@ -253,7 +257,7 @@
 
                                 </div>
 
-                            </div>
+                            </div> *@
 
                         </div>
 

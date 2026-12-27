@@ -96,12 +96,12 @@
 
                                 @if(item.Product?.Discount > 0)
                                 {
-                                    <p class="w-full text-center text-lg font-sahel line-through text-[#636364] persian-number">@item.Product?.Price.ToString("0")</p>
-                                    <p class="w-full text-center text-lg font-sahel persian-number">@item.Price.ToString("0") تومان</p>
+                                    <p class="w-full text-center text-lg font-sahel line-through text-[#636364] persian-number">@item.Product?.Price.ToString("N0")</p>
+                                    <p class="w-full text-center text-lg font-sahel persian-number">@item.Product?.Discount?.ToString("N0") تومان</p>
                                 }
                                 else
                                 {
-                                    <p class="w-full text-center text-lg font-sahel persian-number">@item.Price.ToString("0") تومان</p>
+                                    <p class="w-full text-center text-lg font-sahel persian-number">@item.Product?.Price.ToString("0") تومان</p>
                                 }
 
                                 <div class="w-full">
@@ -182,18 +182,18 @@
             <div class="w-full m-auto mt-5 font-sahel text-lg">جزئیات پرداخت</div>
 
             <div class="w-full m-auto mt-8 font-yekan text-[17px] flex justify-between text-[#636364]">
-                <p>مجموع قیمت کالا ها (3 کالا)</p>
-                <p>3000000 تومان</p>
+                <p>مجموع قیمت کالا ها (@Model?.Cart?.CartItems.Count کالا)</p>
+                <p class="persian-number"><span class="text-xl">@Model?.TotalOriginalPrice.ToString("N0")</span> تومان</p>
             </div>
 
             <div class="w-full h-10 bg-green-200 m-auto mt-5 flex items-center justify-between font-yekan pr-4 pl-4">
                 <p class="text-green-800">سود شما از خرید</p>
-                <p class="text-green-800">1000000 تومان</p>
+                <p class="text-green-800 persian-number"><span class="text-xl">@Model?.TotalDiscount?.ToString("N0")</span> تومان</p>
             </div>
 
             <div class="w-full m-auto mt-5 font-yekan text-[17px] flex justify-between">
                 <p>مجموعه سبد خرید</p>
-                <p>1000000 تومان</p>
+                <p class="persian-number"><span class="text-xl">@Model?.TotalFinalPrice?.ToString("N0")</span> تومان</p>
             </div>
 
             <a href="#"

@@ -285,7 +285,17 @@
                                 تومان
                             </div>
 
-                            <a href="#"
+                            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="add-to-cart-form w-[85%] m-auto mt-5">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden" name="productId" value="@item.Id"/>
+                                <button type="submit" class="w-full p-2 rounded-lg text-white bg-[#005be7] flex justify-center gap-2 font-yekan text-[15px]">
+                                    افزودن به سبد خرید
+                                </button>
+
+                            </form>
+                            @* <a href="#"
                                class="w-[85%] p-2 rounded-lg text-white bg-[#005be7] m-auto mt-5 flex justify-center gap-2 font-yekan text-[15px]">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                      stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -293,7 +303,7 @@
                                           d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
                                 </svg>
                                 افزودن به سبد خرید
-                            </a>
+                            </a> *@
 
                         </div>
                     }

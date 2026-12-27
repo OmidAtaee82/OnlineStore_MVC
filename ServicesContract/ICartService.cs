@@ -16,6 +16,10 @@ namespace ServicesContract
         bool RemoveProductCart(string userId, int productId);
         bool IncreaseProductQuantity(string userId, int productId);
         bool DecreaseProductQuantity(string userId, int productId);
+        decimal TotalOriginalPrice(string userId);
+        decimal? TotalDiscount(string userId);
+        decimal? TotalFinalPrice(string userId);
+        int GetCartItemsCount(string userId);
 
     }
 }
